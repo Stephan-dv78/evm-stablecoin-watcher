@@ -27,6 +27,16 @@ Asynchronous Python microservice built with **FastAPI** and **Web3.py** that mon
 - **Database:** PostgreSQL, SQLAlchemy 2.0 (Async), `asyncpg`
 - **Testing & Ops:** Pytest, HTTPX, Docker & Docker Compose
 
+## Live Testnet Proof (Base Sepolia)
+
+Tested end-to-end on **Base Sepolia** using official testnet USDC transfers:
+
+### 1. Real-Time On-Chain Detection (Worker Logs)
+![Terminal Detection](assets/terminal-detection.png)
+
+### 2. Signed Webhook Delivery (`X-Webhook-Signature`)
+![Webhook Delivery](assets/webhook-payload.png)
+
 ## Quick Start
 
 ### 1. Clone & Configure
@@ -57,8 +67,44 @@ curl -X POST "http://localhost:8000/api/v1/watch" \
   }'
 ```
 
+### 4. Example Webhook Payload
+
+```json
+{
+  "event": "stablecoin.transfer",
+  "data": {
+    "tx_hash": "0x9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "block_number": 19482015,
+    "token": "USDC",
+    "from_address": "0x1111111111111111111111111111111111111111",
+    "to_address": "0x742d35cc6634c0532925a3b844bc454e4438f44e",
+    "amount": "10"
+  }
+}
+```
+
+### Alternative: Run Locally (Without Docker)
+
+1. Create a virtual environment and install dependencies:
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+2. Configure your `.env` file with your local PostgreSQL credentials and start the FastAPI server:
+```bash
+uvicorn app.main:app --reload
+```
+
+
 ## Running Tests
 
 ```bash
 pytest -v
 ```
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
