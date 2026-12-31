@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     POLL_INTERVAL_SECONDS: int = 10
     WEBHOOK_SECRET: str = "super-secret-hmac-key-change-me"
     # Default local PostgreSQL connection string (overridden by .env)
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/stablecoin_watcher"
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/evm-stablecoin-watcher"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
